@@ -98,7 +98,7 @@
   .report-header {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 12px;
   }
@@ -109,6 +109,12 @@
     letter-spacing: -0.01em;
     line-height: 1.25;
   }
+  .header-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
   .header-actions {
     display: flex;
     align-items: center;
@@ -116,65 +122,40 @@
     flex-shrink: 0;
   }
 
-  /* ======================== Stats Strip ======================== */
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-    gap: 10px;
-  }
+  /* ======================== Compact Row Summary ======================== */
   .stat-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 10px 13px;
+    border-radius: var(--radius-sm);
+    padding: 4px 10px;
     box-shadow: var(--shadow-sm);
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
     min-width: 0;
-  }
-  .stat-card.clickable {
-    cursor: pointer;
-    transition: border-color 0.15s, background 0.15s;
-  }
-  .stat-card.clickable:hover {
-    border-color: var(--accent);
-    background: var(--surface-2);
   }
   .stat-card.highlighted {
     border-color: var(--accent-border);
     background: var(--accent-soft);
   }
   .stat-label {
-    font-size: 11px;
+    font-size: 10.5px;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--text-subtle);
     font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
   }
   .stat-value {
-    font-size: 17px;
+    font-size: 13px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .stat-value.compact {
-    font-size: 13.5px;
-    font-weight: 600;
-    font-family: var(--font-mono);
   }
   .stat-sub {
     font-size: 11.5px;
     color: var(--text-muted);
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   /* ======================== Buttons & Inputs ======================== */
@@ -678,7 +659,7 @@
   }
   .table-scroll {
     overflow: auto;
-    max-height: calc(100vh - 285px);
+    max-height: calc(100vh - 195px);
     min-height: 220px;
   }
   table {
@@ -991,8 +972,7 @@
     body, .app { background: #fff !important; color: #000 !important; padding: 0; }
     .header-actions, .toolbar-card, .pagination-bar, .filter-row,
     .modal-backdrop, .toast, .report-footer .no-print { display: none !important; }
-    .stats-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
-    .stat-card { box-shadow: none; border-color: #bbb; padding: 6px 8px; background: #fff !important; }
+    .stat-card { box-shadow: none; border-color: #bbb; padding: 3px 8px; background: #fff !important; }
     .table-card { box-shadow: none; border-color: #999; }
     .table-scroll { max-height: none !important; overflow: visible !important; }
     table { font-size: 9px; }
@@ -1011,35 +991,19 @@
     <div class="title-block">
       <h1 id="reportTitle">Loading report…</h1>
     </div>
-    <div class="header-actions">
-      <button type="button" class="btn btn-sm" id="printBtn" title="Print or save as PDF">Print / PDF</button>
-      <button type="button" class="btn btn-sm" id="themeBtn" title="Toggle light/dark theme">Theme</button>
+    <div class="header-right">
+      <div class="stat-card" id="statRowsCard" aria-label="Report statistics">
+        <span class="stat-label">Rows</span>
+        <span class="stat-value" id="statRowsValue">—</span>
+        <span id="statFilteredPct" class="badge"></span>
+        <span class="stat-sub" id="statRowsSub">—</span>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-sm" id="printBtn" title="Print or save as PDF">Print / PDF</button>
+        <button type="button" class="btn btn-sm" id="themeBtn" title="Toggle light/dark theme">Theme</button>
+      </div>
     </div>
   </header>
-
-  <!-- Report Stats KPI Strip -->
-  <section class="stats-grid" id="statsGrid" aria-label="Report statistics">
-    <div class="stat-card">
-      <span class="stat-label">Total Rows</span>
-      <span class="stat-value" id="statTotalRows">—</span>
-      <span class="stat-sub" id="statTotalCols">—</span>
-    </div>
-    <div class="stat-card" id="statFilteredCard">
-      <span class="stat-label">Filtered Rows <span id="statFilteredPct" class="badge"></span></span>
-      <span class="stat-value" id="statFilteredRows">—</span>
-      <span class="stat-sub" id="statFilteredSub">—</span>
-    </div>
-    <div class="stat-card clickable" id="statColsCard" title="Click to choose visible columns">
-      <span class="stat-label">Selected Columns</span>
-      <span class="stat-value" id="statVisibleCols">—</span>
-      <span class="stat-sub">Click to customize</span>
-    </div>
-    <div class="stat-card clickable" id="statFiltersCard" title="Click to filter any column">
-      <span class="stat-label">Active Filters</span>
-      <span class="stat-value" id="statActiveFilters">0</span>
-      <span class="stat-sub" id="statFiltersSub">No filters applied</span>
-    </div>
-  </section>
 
   <div class="print-filters" id="printFilters"></div>
 
@@ -1796,35 +1760,26 @@ __PAYLOAD_TAG__
     const activeCount = getActiveFilterCount();
     const isFiltered = activeCount > 0 || shown !== total;
 
-    $("statTotalRows").textContent = fmtNum(total);
-    $("statTotalCols").textContent = `${fmtNum(HEADERS.length)} column${HEADERS.length === 1 ? "" : "s"}` +
+    const colsText = `${fmtNum(HEADERS.length)} column${HEADERS.length === 1 ? "" : "s"}` +
       (META.truncated ? " (truncated)" : "");
-
-    $("statFilteredRows").textContent = fmtNum(shown);
+    $("statRowsValue").textContent = `${fmtNum(shown)} / ${fmtNum(total)}`;
     if (total > 0) {
       const pct = ((shown / total) * 100).toFixed(shown === total || shown === 0 ? 0 : 1);
       $("statFilteredPct").textContent = `${pct}%`;
       $("statFilteredPct").className = isFiltered ? "badge badge-accent" : "badge";
     } else {
       $("statFilteredPct").textContent = "0%";
+      $("statFilteredPct").className = "badge";
     }
-    $("statFilteredCard").classList.toggle("highlighted", isFiltered);
-    $("statFilteredSub").textContent = isFiltered
-      ? `${fmtNum(total - shown)} row${total - shown === 1 ? "" : "s"} filtered out`
-      : "All rows shown";
+    $("statRowsCard").classList.toggle("highlighted", isFiltered);
+    $("statRowsSub").textContent = isFiltered
+      ? `${fmtNum(total - shown)} filtered out · ${colsText}`
+      : colsText;
 
-    $("statVisibleCols").textContent = `${visCount} / ${HEADERS.length}`;
     $("columnsBtnBadge").textContent = `${visCount}/${HEADERS.length}`;
 
-    $("statActiveFilters").textContent = String(activeCount);
     $("filtersBtnBadge").textContent = String(activeCount);
     $("filtersBtnBadge").className = activeCount > 0 ? "badge badge-accent" : "badge";
-    $("statFiltersCard").classList.toggle("highlighted", activeCount > 0);
-
-    const hiddenActive = Object.keys(colFilters).filter((k) => !visibleCols[Number(k)]).length;
-    $("statFiltersSub").textContent = activeCount === 0
-      ? "No filters applied"
-      : (hiddenActive > 0 ? `Includes ${hiddenActive} hidden col` : "Click to edit or clear");
 
     $("exportBtnBadge").textContent = fmtNum(shown);
     updateExportSummary();
@@ -2814,12 +2769,10 @@ __PAYLOAD_TAG__
 
     // Popovers
     $("columnsBtn").addEventListener("click", (e) => { e.stopPropagation(); togglePopover("columnsPopover"); });
-    $("statColsCard").addEventListener("click", (e) => { e.stopPropagation(); togglePopover("columnsPopover"); });
     $("closeColumnsBtn").addEventListener("click", closeAllPopovers);
     $("doneColumnsBtn").addEventListener("click", closeAllPopovers);
 
     $("filtersBtn").addEventListener("click", (e) => { e.stopPropagation(); togglePopover("filtersPopover"); });
-    $("statFiltersCard").addEventListener("click", (e) => { e.stopPropagation(); togglePopover("filtersPopover"); });
     $("closeFiltersBtn").addEventListener("click", closeAllPopovers);
 
     $("exportBtn").addEventListener("click", (e) => { e.stopPropagation(); togglePopover("exportPopover"); });
