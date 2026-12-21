@@ -1,0 +1,2898 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-pref="__INITIAL_THEME__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="csv2html.py">
+<title>__HTML_TITLE__</title>
+<style>
+  /* ======================== Theme Variables ======================== */
+  :root {
+    color-scheme: light;
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-hover: #f1f5f9;
+    --border: #dfe4ec;
+    --border-strong: #c6d0de;
+    --text: #16202e;
+    --text-muted: #5a6778;
+    --text-subtle: #7c8999;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --accent-border: #bfdbfe;
+    --filter-active-bg: #dbeafe;
+    --success: #0f766e;
+    --success-soft: #f0fdfa;
+    --warn: #b45309;
+    --warn-soft: #fffbeb;
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
+    --radius: 8px;
+    --radius-sm: 5px;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --row-alt: #fafbfd;
+    --filter-bg: #f1f5f9;
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0b1120;
+    --surface: #11192c;
+    --surface-2: #162036;
+    --surface-hover: #1c2944;
+    --border: #24324d;
+    --border-strong: #334669;
+    --text: #e6edf7;
+    --text-muted: #9aaac2;
+    --text-subtle: #7385a1;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-soft: rgba(59, 130, 246, 0.14);
+    --accent-border: rgba(96, 165, 250, 0.35);
+    --filter-active-bg: #172b4f;
+    --success: #2dd4bf;
+    --success-soft: rgba(45, 212, 191, 0.12);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.12);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.14);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+    --row-alt: #131d32;
+    --filter-bg: #17223a;
+  }
+
+  /* ======================== Reset & Base ======================== */
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, select {
+    font: inherit;
+    color: inherit;
+  }
+
+  .app {
+    max-width: 100%;
+    padding: 14px 18px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 100vh;
+  }
+
+  /* ======================== Header ======================== */
+  .report-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .title-block h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  /* ======================== Stats Strip ======================== */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 13px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .stat-card.clickable {
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .stat-card.clickable:hover {
+    border-color: var(--accent);
+    background: var(--surface-2);
+  }
+  .stat-card.highlighted {
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+  }
+  .stat-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-subtle);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .stat-value {
+    font-size: 17px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .stat-value.compact {
+    font-size: 13.5px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+  }
+  .stat-sub {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ======================== Buttons & Inputs ======================== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.12s, border-color 0.12s, color 0.12s;
+    line-height: 1.3;
+  }
+  .btn:hover:not(:disabled) {
+    background: var(--surface-hover);
+    border-color: var(--text-subtle);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+  .btn-ghost {
+    border-color: transparent;
+    background: transparent;
+    padding: 4px 8px;
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--surface-hover);
+    border-color: transparent;
+  }
+  .btn-sm {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+  .btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    background: var(--surface-hover);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+  .badge-accent {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .btn-primary .badge {
+    background: rgba(255, 255, 255, 0.22);
+    color: #fff;
+    border-color: transparent;
+  }
+
+  .input, .select {
+    padding: 6px 9px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.12s, box-shadow 0.12s;
+  }
+  select option {
+    background-color: var(--surface);
+    color: var(--text);
+  }
+  .input:focus, .select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+  }
+
+  /* ======================== Toolbar ======================== */
+  .toolbar-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .search-group {
+    display: flex;
+    align-items: stretch;
+    flex: 1 1 320px;
+    min-width: 220px;
+    max-width: 560px;
+  }
+  .search-input-wrap {
+    position: relative;
+    flex: 1;
+    display: flex;
+  }
+  .search-icon {
+    position: absolute;
+    left: 9px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-subtle);
+    pointer-events: none;
+    font-size: 13px;
+  }
+  .search-input {
+    width: 100%;
+    padding-left: 28px;
+    padding-right: 26px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  .search-clear {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--text-subtle);
+    cursor: pointer;
+    padding: 2px 4px;
+    font-size: 14px;
+    line-height: 1;
+    display: none;
+  }
+  .search-clear.visible { display: block; }
+  .search-clear:hover { color: var(--text); }
+  .search-scope {
+    border-left: none;
+    border-radius: 0;
+    background: var(--surface-2);
+    font-size: 12px;
+    padding: 5px 8px;
+    cursor: pointer;
+  }
+  .regex-btn {
+    border-left: none;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 5px 9px;
+  }
+  .search-error {
+    color: var(--danger);
+    font-size: 11.5px;
+    display: none;
+  }
+  .search-error.visible { display: inline; }
+
+  .toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+
+  /* ======================== Popovers / Dropdown Panels ======================== */
+  .popover-anchor {
+    position: relative;
+  }
+  .popover {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 60;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    display: none;
+    flex-direction: column;
+    max-height: 72vh;
+    overflow: hidden;
+  }
+  .popover.open { display: flex; }
+  .popover-columns { width: 370px; max-width: calc(100vw - 36px); }
+  .popover-filters { width: min(500px, calc(100vw - 36px)); }
+  .popover-export { width: 330px; }
+
+  .popover-header {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--surface-2);
+  }
+  .popover-title {
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .popover-body {
+    padding: 10px 12px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .popover-footer {
+    padding: 8px 12px;
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .col-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .col-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: 330px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .col-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px;
+    border-radius: var(--radius-sm);
+    border-top: 2px solid transparent;
+    border-bottom: 2px solid transparent;
+    user-select: none;
+  }
+  .col-item:hover { background: var(--surface-hover); }
+  .col-item.dragging { opacity: 0.45; }
+  .col-item.drag-over-top { border-top-color: var(--accent); }
+  .col-item.drag-over-bottom { border-bottom-color: var(--accent); }
+  .col-drag-handle {
+    color: var(--text-subtle);
+    cursor: grab;
+    font-size: 13px;
+    line-height: 1;
+    padding: 2px 2px;
+    flex-shrink: 0;
+  }
+  .col-drag-handle:active { cursor: grabbing; }
+  .col-drag-handle.disabled {
+    opacity: 0.25;
+    cursor: default;
+  }
+  .col-item-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+  }
+  .col-item input[type="checkbox"] {
+    margin: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .col-item-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .col-move-btns {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .col-move-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    border-radius: 3px;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .col-move-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .col-move-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+  .type-pill {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--surface-hover);
+    color: var(--text-subtle);
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .filter-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* Filter builder */
+  .filter-row-form {
+    display: grid;
+    grid-template-columns: 1fr 125px;
+    gap: 6px;
+  }
+  .filter-val-wrap {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .multi-pick-list {
+    max-height: 180px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 4px;
+    background: var(--surface-2);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .multi-pick-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  .multi-pick-item:hover { background: var(--surface-hover); }
+  .multi-pick-item input { margin: 0; accent-color: var(--accent); }
+  .multi-pick-label {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .multi-pick-count {
+    font-size: 11px;
+    color: var(--text-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+  .hint {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  /* Export popover */
+  .export-summary {
+    padding: 8px 10px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .option-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 12.5px;
+  }
+  .option-check input {
+    margin-top: 2px;
+    accent-color: var(--accent);
+  }
+  .option-desc {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .field-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  /* ======================== Active Filter Chips ======================== */
+  .chips-bar {
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding-top: 4px;
+    border-top: 1px dashed var(--border);
+  }
+  .chips-bar.visible { display: flex; }
+  .chips-label {
+    font-size: 11.5px;
+    color: var(--text-subtle);
+    font-weight: 600;
+    margin-right: 2px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 4px 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--text);
+    font-size: 12px;
+    max-width: 340px;
+  }
+  .chip.hidden-col {
+    background: var(--warn-soft);
+    border-color: rgba(217, 119, 6, 0.35);
+  }
+  .chip-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .chip-remove {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    line-height: 1;
+  }
+  .chip-remove:hover {
+    background: rgba(15, 23, 42, 0.12);
+    color: var(--danger);
+  }
+
+  /* ======================== Table ======================== */
+  .table-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .table-scroll {
+    overflow: auto;
+    max-height: calc(100vh - 285px);
+    min-height: 220px;
+  }
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 12.5px;
+  }
+  thead {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  th {
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border-strong);
+    border-right: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+    padding: 0;
+    white-space: nowrap;
+  }
+  th:last-child, td:last-child { border-right: none; }
+
+  .th-sort-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 8px 10px;
+    border: none;
+    background: transparent;
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .th-sort-btn:hover { background: var(--surface-hover); }
+  .th-sort-btn.num { justify-content: flex-end; }
+  .sort-indicator {
+    color: var(--text-subtle);
+    font-size: 10px;
+    min-width: 10px;
+    text-align: center;
+  }
+  th.sorted .sort-indicator { color: var(--accent); }
+  th.sorted .th-sort-btn { color: var(--accent); }
+  th.col-dragging { opacity: 0.45; }
+  th.drop-before { box-shadow: inset 3px 0 0 var(--accent); }
+  th.drop-after { box-shadow: inset -3px 0 0 var(--accent); }
+  th[draggable="true"] .th-sort-btn { cursor: pointer; }
+
+  tr.filter-row th {
+    background: var(--filter-bg);
+    padding: 4px 6px;
+    border-bottom: 2px solid var(--border-strong);
+    font-weight: 400;
+  }
+  .col-filter-input, .col-filter-select {
+    width: 100%;
+    min-width: 82px;
+    padding: 3px 6px;
+    font-size: 11.5px;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    background-color: var(--surface);
+    color: var(--text);
+    outline: none;
+  }
+  .col-filter-input:focus, .col-filter-select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+  }
+  .col-filter-active {
+    border-color: var(--accent) !important;
+    background-color: var(--filter-active-bg) !important;
+    color: var(--text) !important;
+  }
+  .col-filter-btn {
+    width: 100%;
+    min-width: 82px;
+    padding: 3px 6px;
+    font-size: 11.5px;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    background-color: var(--filter-active-bg);
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  th.col-idx, td.col-idx {
+    width: 48px;
+    min-width: 48px;
+    max-width: 60px;
+    text-align: right;
+    color: var(--text-subtle);
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    background: var(--surface-2);
+    border-right: 1px solid var(--border-strong);
+  }
+  tbody td.col-idx {
+    padding: 6px 8px;
+    cursor: pointer;
+    user-select: none;
+  }
+  tbody td.col-idx:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  tbody tr:nth-child(even) td:not(.col-idx) { background: var(--row-alt); }
+  tbody tr:hover td { background: var(--surface-hover) !important; }
+  tbody td {
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    white-space: nowrap;
+    max-width: 340px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: top;
+  }
+  tbody td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-mono);
+  }
+  tbody td.mono {
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  tbody td.empty-cell {
+    color: var(--text-subtle);
+  }
+
+  .empty-state {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .empty-state strong { color: var(--text); font-size: 14px; }
+
+  /* ======================== Pagination ======================== */
+  .pagination-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 12px;
+    background: var(--surface-2);
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .pagination-info {
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .pagination-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .page-jump {
+    width: 56px;
+    padding: 3px 6px;
+    text-align: center;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ======================== Row Details Modal ======================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    width: min(720px, 100%);
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .modal-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .modal-title { font-weight: 700; font-size: 14px; }
+  .modal-body {
+    padding: 12px 16px;
+    overflow-y: auto;
+  }
+  .detail-grid {
+    display: grid;
+    grid-template-columns: minmax(150px, 220px) 1fr;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+  .detail-key, .detail-val {
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--border);
+    word-break: break-word;
+  }
+  .detail-key {
+    background: var(--surface-2);
+    font-weight: 600;
+    color: var(--text-muted);
+    border-right: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .detail-val {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    white-space: pre-wrap;
+  }
+  .detail-hidden-tag {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--warn);
+    margin-left: 5px;
+  }
+  .modal-footer {
+    padding: 10px 16px;
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  /* Loading / Error banner */
+  .banner {
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    text-align: center;
+    color: var(--text-muted);
+  }
+  .banner.error {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+
+  /* Footer */
+  .report-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--text-subtle);
+    padding: 2px 4px;
+  }
+
+  /* Toast notification */
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    z-index: 120;
+    background: #111827;
+    color: #fff;
+    padding: 9px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.18s, transform 0.18s;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* ======================== Print Styles ======================== */
+  @media print {
+    @page { size: landscape; margin: 10mm; }
+    body, .app { background: #fff !important; color: #000 !important; padding: 0; }
+    .header-actions, .toolbar-card, .pagination-bar, .filter-row,
+    .modal-backdrop, .toast, .report-footer .no-print { display: none !important; }
+    .stats-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
+    .stat-card { box-shadow: none; border-color: #bbb; padding: 6px 8px; background: #fff !important; }
+    .table-card { box-shadow: none; border-color: #999; }
+    .table-scroll { max-height: none !important; overflow: visible !important; }
+    table { font-size: 9px; }
+    th, td { padding: 3px 5px !important; border-color: #bbb !important; white-space: normal !important; max-width: none !important; }
+    thead { display: table-header-group; }
+    tr { page-break-inside: avoid; }
+    .print-filters { display: block !important; font-size: 10px; margin-bottom: 6px; color: #333; }
+  }
+  .print-filters { display: none; }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <header class="report-header">
+    <div class="title-block">
+      <h1 id="reportTitle">Loading report…</h1>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn btn-sm" id="printBtn" title="Print or save as PDF">Print / PDF</button>
+      <button type="button" class="btn btn-sm" id="themeBtn" title="Toggle light/dark theme">Theme</button>
+    </div>
+  </header>
+
+  <!-- Report Stats KPI Strip -->
+  <section class="stats-grid" id="statsGrid" aria-label="Report statistics">
+    <div class="stat-card">
+      <span class="stat-label">Total Rows</span>
+      <span class="stat-value" id="statTotalRows">—</span>
+      <span class="stat-sub" id="statTotalCols">—</span>
+    </div>
+    <div class="stat-card" id="statFilteredCard">
+      <span class="stat-label">Filtered Rows <span id="statFilteredPct" class="badge"></span></span>
+      <span class="stat-value" id="statFilteredRows">—</span>
+      <span class="stat-sub" id="statFilteredSub">—</span>
+    </div>
+    <div class="stat-card clickable" id="statColsCard" title="Click to choose visible columns">
+      <span class="stat-label">Selected Columns</span>
+      <span class="stat-value" id="statVisibleCols">—</span>
+      <span class="stat-sub">Click to customize</span>
+    </div>
+    <div class="stat-card clickable" id="statFiltersCard" title="Click to filter any column">
+      <span class="stat-label">Active Filters</span>
+      <span class="stat-value" id="statActiveFilters">0</span>
+      <span class="stat-sub" id="statFiltersSub">No filters applied</span>
+    </div>
+  </section>
+
+  <div class="print-filters" id="printFilters"></div>
+
+  <!-- Toolbar -->
+  <section class="toolbar-card" aria-label="Report controls">
+    <div class="toolbar">
+      <div class="search-group">
+        <div class="search-input-wrap">
+          <span class="search-icon" aria-hidden="true">&#128269;</span>
+          <input type="text" id="globalSearch" class="input search-input"
+                 placeholder="Search report… (press / to focus)" autocomplete="off" spellcheck="false">
+          <button type="button" id="searchClearBtn" class="search-clear" title="Clear search" aria-label="Clear search">&times;</button>
+        </div>
+        <select id="searchScope" class="select search-scope" title="Which columns global search checks">
+          <option value="all">All cols</option>
+          <option value="visible">Visible cols</option>
+        </select>
+        <button type="button" id="regexToggle" class="btn regex-btn" title="Toggle regular expression search">.*</button>
+      </div>
+      <span id="searchError" class="search-error"></span>
+
+      <div class="toolbar-actions">
+        <!-- Dynamic Column Picker -->
+        <div class="popover-anchor">
+          <button type="button" class="btn" id="columnsBtn" aria-expanded="false">
+            Columns <span class="badge" id="columnsBtnBadge">0/0</span>
+          </button>
+          <div class="popover popover-columns" id="columnsPopover" role="dialog" aria-label="Select columns">
+            <div class="popover-header">
+              <span class="popover-title">Dynamic Column Selection</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="closeColumnsBtn" aria-label="Close">&times;</button>
+            </div>
+            <div class="popover-body">
+              <input type="text" id="colSearchInput" class="input" placeholder="Find column name…" autocomplete="off">
+              <div class="col-actions">
+                <button type="button" class="btn btn-sm" id="selectAllColsBtn">Select All</button>
+                <button type="button" class="btn btn-sm" id="hideAllColsBtn">Hide All</button>
+                <button type="button" class="btn btn-sm" id="invertColsBtn">Invert</button>
+                <button type="button" class="btn btn-sm" id="saveColsBtn" title="Remember selected columns in this browser for future refreshes">Save View</button>
+                <button type="button" class="btn btn-sm" id="resetColsBtn" title="Show all columns and clear any saved view">Reset</button>
+              </div>
+              <div class="col-list" id="colList"></div>
+            </div>
+            <div class="popover-footer">
+              <span class="hint" id="colFooterHint">0 visible</span>
+              <button type="button" class="btn btn-primary btn-sm" id="doneColumnsBtn">Done</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Any-Column Filter Builder -->
+        <div class="popover-anchor">
+          <button type="button" class="btn" id="filtersBtn" aria-expanded="false">
+            Filters <span class="badge" id="filtersBtnBadge">0</span>
+          </button>
+          <div class="popover popover-filters" id="filtersPopover" role="dialog" aria-label="Filter any column">
+            <div class="popover-header">
+              <span class="popover-title">Filter Any Column (incl. Hidden)</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="closeFiltersBtn" aria-label="Close">&times;</button>
+            </div>
+            <div class="popover-body">
+              <div class="filter-row-form">
+                <select id="fbColumn" class="select" aria-label="Column to filter"></select>
+                <select id="fbOperator" class="select" aria-label="Filter operator"></select>
+                <div class="filter-val-wrap" id="fbValueWrap"></div>
+              </div>
+              <div class="hint" id="fbHint">
+                Tip: Inline filter boxes also accept <code>!term</code> (exclude), <code>=exact</code>,
+                <code>&gt;16</code> / <code>&lt;=50</code> / <code>10..50</code> (numbers &amp; sizes),
+                <code>empty</code>, and <code>!empty</code>.
+              </div>
+            </div>
+            <div class="popover-footer">
+              <button type="button" class="btn btn-sm" id="fbClearAllBtn">Clear All Filters</button>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-sm" id="fbRemoveColBtn">Clear Column</button>
+                <button type="button" class="btn btn-primary btn-sm" id="fbApplyBtn">Apply Filter</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Export Filtered CSV -->
+        <div class="popover-anchor">
+          <button type="button" class="btn btn-primary" id="exportBtn" aria-expanded="false">
+            Export CSV <span class="badge" id="exportBtnBadge">0</span>
+          </button>
+          <div class="popover popover-export" id="exportPopover" role="dialog" aria-label="Export filtered CSV">
+            <div class="popover-header">
+              <span class="popover-title">Export Filtered Data as CSV</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="closeExportBtn" aria-label="Close">&times;</button>
+            </div>
+            <div class="popover-body">
+              <div class="export-summary" id="exportSummary">0 rows &times; 0 columns</div>
+              <div>
+                <label class="field-label" for="exportFilename">Filename</label>
+                <input type="text" id="exportFilename" class="input" style="width:100%;">
+              </div>
+              <label class="option-check">
+                <input type="checkbox" id="exportIncludeHidden">
+                <span>Include hidden columns
+                  <span class="option-desc">Unchecked exports only your selected visible columns.</span>
+                </span>
+              </label>
+              <label class="option-check">
+                <input type="checkbox" id="exportFormulaGuard" checked>
+                <span>Protect against Excel formula injection
+                  <span class="option-desc">Prefixes non-numeric values starting with = + - @ with an apostrophe.</span>
+                </span>
+              </label>
+              <label class="option-check">
+                <input type="checkbox" id="exportBom">
+                <span>Add UTF-8 BOM for Excel
+                  <span class="option-desc">Leave off for clean Linux/CLI CSV files.</span>
+                </span>
+              </label>
+            </div>
+            <div class="popover-footer">
+              <span class="hint">Current sort order kept</span>
+              <button type="button" class="btn btn-primary btn-sm" id="confirmExportBtn">Download CSV</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Filter Chips -->
+    <div class="chips-bar" id="chipsBar" aria-label="Active filters"></div>
+  </section>
+
+  <!-- Main Table Card -->
+  <main class="table-card" id="tableCard">
+    <div id="loadingBanner" class="banner">Preparing report data…</div>
+    <div class="table-scroll" id="tableScroll" style="display:none;">
+      <table id="dataTable">
+        <thead id="tableHead"></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+      <div class="empty-state" id="emptyState" style="display:none;"></div>
+    </div>
+    <div class="pagination-bar" id="paginationBar" style="display:none;">
+      <div class="pagination-info" id="paginationInfo"></div>
+      <div class="pagination-controls">
+        <label style="display:inline-flex; align-items:center; gap:5px; color:var(--text-muted);">
+          Rows/page
+          <select id="pageSizeSelect" class="select" style="padding:3px 6px; font-size:12px;">
+            <option value="25">25</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+            <option value="250">250</option>
+            <option value="500">500</option>
+            <option value="all">All</option>
+          </select>
+        </label>
+        <button type="button" class="btn btn-sm" id="firstPageBtn" title="First page">&laquo;</button>
+        <button type="button" class="btn btn-sm" id="prevPageBtn" title="Previous page">&lsaquo;</button>
+        <span style="display:inline-flex; align-items:center; gap:4px;">
+          Page
+          <input type="number" id="pageJumpInput" class="input page-jump" min="1" value="1" aria-label="Current page">
+          of <span id="totalPagesLabel">1</span>
+        </span>
+        <button type="button" class="btn btn-sm" id="nextPageBtn" title="Next page">&rsaquo;</button>
+        <button type="button" class="btn btn-sm" id="lastPageBtn" title="Last page">&raquo;</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="report-footer">
+    <span id="footerMeta">Generated with csv2html.py</span>
+    <span class="no-print">Tip: Click any row number (#) to inspect all columns for that row.</span>
+  </footer>
+</div>
+
+<!-- Row Details Modal -->
+<div class="modal-backdrop" id="rowModal" role="dialog" aria-modal="true" aria-label="Row details">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="rowModalTitle">Row Details</span>
+      <button type="button" class="btn btn-ghost btn-sm" id="closeRowModalBtn" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body" id="rowModalBody"></div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-sm" id="copyRowJsonBtn">Copy as JSON</button>
+      <button type="button" class="btn btn-primary btn-sm" id="doneRowModalBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+__PAYLOAD_TAG__
+
+<script>
+(function () {
+  "use strict";
+
+  // ===================== DOM Helper =====================
+  const $ = (id) => document.getElementById(id);
+
+  // Fast natural collator for hostnames & text (10-20x faster than localeCompare)
+  const textCollator = (typeof Intl !== "undefined" && Intl.Collator)
+    ? new Intl.Collator(undefined, { numeric: true, sensitivity: "base" })
+    : { compare: (a, b) => a.toLowerCase().localeCompare(b.toLowerCase()) };
+
+  // ===================== Global State =====================
+  let META = {};
+  let HEADERS = [];
+  let ROWS = [];
+  let COL_INFO = [];        // [{ name, type, isEnum, enumValues: [{val, count}], isNumericLike }]
+  let visibleCols = [];     // boolean[] aligned with HEADERS
+  let colOrder = [];        // display order of original column indices
+  let savedViewActive = false;
+  let draggingColIdx = -1;  // active drag source (original header index)
+  let colFilters = {};      // { [colIdx]: { op, value, values: Set } }
+  let globalQuery = "";
+  let searchScope = "all";  // "all" | "visible"
+  let useRegex = false;
+  let sortState = { col: -1, dir: 0 }; // dir: 0=none, 1=asc, -1=desc
+  let filteredIndices = [];
+  let pageSize = 50;
+  let currentPage = 1;
+  let activeModalRowIdx = -1;
+  let toastTimer = null;
+  let searchDebounce = null;
+  let inlineFilterDebounce = null;
+
+  const MAX_ENUM_VALUES = 25;
+  const TYPE_LABELS = { ip: "IP", size: "SIZE", number: "NUM", date: "DATE", string: "TXT" };
+
+  // ===================== Theme Management =====================
+  function getPreferredTheme() {
+    const pref = document.documentElement.getAttribute("data-theme-pref") || "auto";
+    try {
+      const saved = localStorage.getItem("csv2html_theme");
+      if (saved === "light" || saved === "dark") return saved;
+    } catch (_) { /* ignore file:// storage restrictions */ }
+    if (pref === "light" || pref === "dark") return pref;
+    return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)
+      ? "dark" : "light";
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    $("themeBtn").textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
+  }
+
+  applyTheme(getPreferredTheme());
+  $("themeBtn").addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem("csv2html_theme", next); } catch (_) {}
+  });
+
+  // ===================== Toast =====================
+  function showToast(msg) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  // ===================== Payload Loading =====================
+  async function loadPayload() {
+    const gzEl = $("report-data-gz");
+    if (gzEl) {
+      if (typeof DecompressionStream === "undefined") {
+        throw new Error(
+          "This compressed report requires a modern browser with DecompressionStream support " +
+          "(Chrome 80+, Edge 80+, Firefox 113+, Safari 16.4+), or regenerate without --compress."
+        );
+      }
+      const b64 = gzEl.textContent.trim();
+      const binary = atob(b64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+      const text = await new Response(stream).text();
+      return JSON.parse(text);
+    }
+    const rawEl = $("report-data");
+    if (!rawEl) throw new Error("Embedded report data element not found.");
+    return JSON.parse(rawEl.textContent);
+  }
+
+  // ===================== Smart Type Detection & Parsing =====================
+  const RE_IPV4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/;
+  const RE_SIZE = /^(\d+(?:\.\d+)?)\s*(B|K|KB|KIB|M|MB|MIB|G|GB|GIB|T|TB|TIB|P|PB|PIB)$/i;
+  const RE_NUM = /^[+-]?\d{1,3}(?:,\d{3})*(?:\.\d+)?%?$|^[+-]?\d+(?:\.\d+)?%?$/;
+  const RE_DATE = /^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?$/;
+
+  const SIZE_UNITS = {
+    b: 1,
+    k: 1024, kb: 1000, kib: 1024,
+    m: 1024 ** 2, mb: 1000 ** 2, mib: 1024 ** 2,
+    g: 1024 ** 3, gb: 1000 ** 3, gib: 1024 ** 3,
+    t: 1024 ** 4, tb: 1000 ** 4, tib: 1024 ** 4,
+    p: 1024 ** 5, pb: 1000 ** 5, pib: 1024 ** 5,
+  };
+
+  function parseIPv4(s) {
+    const m = RE_IPV4.exec(s);
+    if (!m) return NaN;
+    const a = Number(m[1]), b = Number(m[2]), c = Number(m[3]), d = Number(m[4]);
+    if (a > 255 || b > 255 || c > 255 || d > 255) return NaN;
+    return (((a * 256) + b) * 256 + c) * 256 + d;
+  }
+
+  function parseSize(s) {
+    const m = RE_SIZE.exec(s);
+    if (!m) return NaN;
+    return parseFloat(m[1]) * SIZE_UNITS[m[2].toLowerCase()];
+  }
+
+  function parseNumber(s) {
+    if (!RE_NUM.test(s)) return NaN;
+    const cleaned = s.replace(/,/g, "").replace(/%$/, "");
+    return parseFloat(cleaned);
+  }
+
+  function parseDate(s) {
+    if (!RE_DATE.test(s)) return NaN;
+    const normalized = s.includes(" ") && !s.includes("T") ? s.replace(" ", "T") : s;
+    const t = Date.parse(normalized);
+    return Number.isNaN(t) ? NaN : t;
+  }
+
+  function parseTypedValue(val, type) {
+    if (val === "" || val == null) return NaN;
+    if (type === "number") return parseNumber(val);
+    if (type === "size") return parseSize(val);
+    if (type === "ip") return parseIPv4(val);
+    if (type === "date") return parseDate(val);
+    return NaN;
+  }
+
+  function parseComparableExpr(expr, type) {
+    const trimmed = String(expr).trim();
+    if (!trimmed) return NaN;
+    if (type === "size") {
+      const sz = parseSize(trimmed);
+      if (!Number.isNaN(sz)) return sz;
+      return parseNumber(trimmed);
+    }
+    if (type === "number") return parseNumber(trimmed);
+    if (type === "date") return parseDate(trimmed);
+    if (type === "ip") return parseIPv4(trimmed);
+    return NaN;
+  }
+
+  function analyzeColumns() {
+    const total = ROWS.length;
+    const sampleStep = Math.max(1, Math.floor(total / 600));
+    COL_INFO = HEADERS.map((name, idx) => {
+      let nonEmptySample = 0;
+      let ipHits = 0, sizeHits = 0, numHits = 0, dateHits = 0;
+      for (let r = 0; r < total; r += sampleStep) {
+        const raw = ROWS[r][idx];
+        if (!raw) continue;
+        const s = raw.trim();
+        if (!s) continue;
+        nonEmptySample++;
+        if (!Number.isNaN(parseIPv4(s))) ipHits++;
+        else if (!Number.isNaN(parseSize(s))) sizeHits++;
+        else if (!Number.isNaN(parseNumber(s))) numHits++;
+        else if (!Number.isNaN(parseDate(s))) dateHits++;
+      }
+
+      let type = "string";
+      if (nonEmptySample > 0) {
+        const threshold = nonEmptySample * 0.85;
+        if (ipHits >= threshold) type = "ip";
+        else if (sizeHits >= threshold) type = "size";
+        else if (numHits >= threshold) type = "number";
+        else if (dateHits >= threshold) type = "date";
+      }
+
+      // Compute low-cardinality distinct counts across ALL rows (fast for <= 10k rows)
+      const counts = new Map();
+      let isEnum = true;
+      for (let r = 0; r < total; r++) {
+        const v = ROWS[r][idx];
+        if (v === "") continue;
+        if (counts.has(v)) {
+          counts.set(v, counts.get(v) + 1);
+        } else {
+          if (counts.size >= MAX_ENUM_VALUES) {
+            isEnum = false;
+            break;
+          }
+          counts.set(v, 1);
+        }
+      }
+      if (total > 0 && (counts.size === 0 || (total > 40 && counts.size >= total * 0.6))) {
+        isEnum = false;
+      }
+      const enumValues = isEnum
+        ? Array.from(counts.entries())
+            .sort((a, b) => textCollator.compare(a[0], b[0]))
+            .map(([val, count]) => ({ val, count }))
+        : [];
+
+      return {
+        name,
+        type,
+        isEnum,
+        enumValues,
+        isNumericLike: type === "number" || type === "size",
+        isMono: type === "ip" || type === "date" || type === "number" || type === "size",
+      };
+    });
+  }
+
+  // ===================== Filtering Logic =====================
+  function compileGlobalMatcher() {
+    if (!globalQuery) return null;
+    if (useRegex) {
+      try {
+        const re = new RegExp(globalQuery, "i");
+        $("searchError").classList.remove("visible");
+        $("searchError").textContent = "";
+        return (s) => re.test(s);
+      } catch (err) {
+        $("searchError").textContent = "Invalid regex: " + err.message;
+        $("searchError").classList.add("visible");
+        return null;
+      }
+    }
+    $("searchError").classList.remove("visible");
+    $("searchError").textContent = "";
+    const needle = globalQuery.toLowerCase();
+    return (s) => s.toLowerCase().includes(needle);
+  }
+
+  // Parse inline smart shorthand into a normalized filter object
+  function parseInlineFilter(raw, colType) {
+    const t = raw.trim();
+    if (!t) return null;
+    const lower = t.toLowerCase();
+    if (lower === "empty") return { op: "empty", value: "" };
+    if (lower === "!empty") return { op: "not_empty", value: "" };
+
+    // Range: 10..50 or 4G..64G
+    if (["number", "size", "date", "ip"].includes(colType)) {
+      const rangeParts = t.split("..");
+      if (rangeParts.length === 2) {
+        const min = parseComparableExpr(rangeParts[0], colType);
+        const max = parseComparableExpr(rangeParts[1], colType);
+        if (!Number.isNaN(min) && !Number.isNaN(max)) {
+          return { op: "between", value: t, min, max };
+        }
+      }
+      const cmp = /^(>=|<=|>|<|=)\s*(.+)$/.exec(t);
+      if (cmp) {
+        const num = parseComparableExpr(cmp[2], colType);
+        if (!Number.isNaN(num)) {
+          const opMap = { ">": "gt", ">=": "gte", "<": "lt", "<=": "lte", "=": "num_eq" };
+          return { op: opMap[cmp[1]], value: t, num };
+        }
+      }
+    }
+
+    if (t.startsWith("!") && t.length > 1) {
+      return { op: "not_contains", value: t.slice(1) };
+    }
+    if (t.startsWith("=") && t.length > 1) {
+      return { op: "eq", value: t.slice(1) };
+    }
+    return { op: "contains", value: t };
+  }
+
+  function buildColumnPredicate(colIdx, f) {
+    const colType = COL_INFO[colIdx].type;
+    if (f.op === "in") {
+      const set = f.values;
+      return (val) => set.has(val);
+    }
+    if (f.op === "empty") return (val) => val.trim() === "";
+    if (f.op === "not_empty") return (val) => val.trim() !== "";
+    if (f.op === "regex") {
+      try {
+        const re = new RegExp(f.value, "i");
+        return (val) => re.test(val);
+      } catch (_) {
+        return () => true;
+      }
+    }
+    if (f.op === "contains") {
+      const needle = f.value.toLowerCase();
+      return (val) => val.toLowerCase().includes(needle);
+    }
+    if (f.op === "not_contains") {
+      const needle = f.value.toLowerCase();
+      return (val) => !val.toLowerCase().includes(needle);
+    }
+    if (f.op === "eq") {
+      const target = f.value.toLowerCase();
+      return (val) => val.toLowerCase() === target;
+    }
+    if (f.op === "neq") {
+      const target = f.value.toLowerCase();
+      return (val) => val.toLowerCase() !== target;
+    }
+    if (f.op === "gt" || f.op === "gte" || f.op === "lt" || f.op === "lte" || f.op === "num_eq") {
+      const target = f.num !== undefined ? f.num : parseComparableExpr(f.value, colType);
+      if (Number.isNaN(target)) return () => true;
+      return (val) => {
+        const v = parseTypedValue(val, colType);
+        if (Number.isNaN(v)) return false;
+        if (f.op === "gt") return v > target;
+        if (f.op === "gte") return v >= target;
+        if (f.op === "lt") return v < target;
+        if (f.op === "lte") return v <= target;
+        return v === target;
+      };
+    }
+    if (f.op === "between") {
+      const min = f.min, max = f.max;
+      return (val) => {
+        const v = parseTypedValue(val, colType);
+        return !Number.isNaN(v) && v >= min && v <= max;
+      };
+    }
+    return () => true;
+  }
+
+  function applyFiltersAndSort(resetPage) {
+    const globalMatch = compileGlobalMatcher();
+    const searchCols = [];
+    if (globalMatch) {
+      for (let c = 0; c < HEADERS.length; c++) {
+        if (searchScope === "all" || visibleCols[c]) searchCols.push(c);
+      }
+    }
+
+    const activePredicates = Object.keys(colFilters).map((k) => {
+      const c = Number(k);
+      return [c, buildColumnPredicate(c, colFilters[c])];
+    });
+
+    const out = [];
+    for (let r = 0; r < ROWS.length; r++) {
+      const row = ROWS[r];
+      let pass = true;
+
+      for (let p = 0; p < activePredicates.length; p++) {
+        const [c, pred] = activePredicates[p];
+        if (!pred(row[c])) { pass = false; break; }
+      }
+      if (!pass) continue;
+
+      if (globalMatch) {
+        let hit = false;
+        for (let i = 0; i < searchCols.length; i++) {
+          if (globalMatch(row[searchCols[i]])) { hit = true; break; }
+        }
+        if (!hit) continue;
+      }
+
+      out.push(r);
+    }
+
+    // Apply sort
+    if (sortState.col >= 0 && sortState.dir !== 0) {
+      const c = sortState.col;
+      const dir = sortState.dir;
+      const type = COL_INFO[c].type;
+      if (type === "string") {
+        out.sort((a, b) => {
+          const va = ROWS[a][c], vb = ROWS[b][c];
+          if (va === "" && vb !== "") return 1;
+          if (vb === "" && va !== "") return -1;
+          return textCollator.compare(va, vb) * dir;
+        });
+      } else {
+        // Precompute numeric sort keys once for speed on 10k rows
+        const keys = new Map();
+        for (let i = 0; i < out.length; i++) {
+          const r = out[i];
+          keys.set(r, parseTypedValue(ROWS[r][c], type));
+        }
+        out.sort((a, b) => {
+          const ka = keys.get(a), kb = keys.get(b);
+          const aNaN = Number.isNaN(ka), bNaN = Number.isNaN(kb);
+          if (aNaN && bNaN) return textCollator.compare(ROWS[a][c], ROWS[b][c]) * dir;
+          if (aNaN) return 1;  // blanks/unparseable always last
+          if (bNaN) return -1;
+          if (ka === kb) return textCollator.compare(ROWS[a][c], ROWS[b][c]) * dir;
+          return (ka < kb ? -1 : 1) * dir;
+        });
+      }
+    }
+
+    filteredIndices = out;
+    if (resetPage) currentPage = 1;
+    renderAll();
+  }
+
+  // ===================== Rendering =====================
+  function fmtNum(n) {
+    return Number(n).toLocaleString();
+  }
+
+  function getVisibleColIndices() {
+    const list = [];
+    for (let i = 0; i < colOrder.length; i++) {
+      const c = colOrder[i];
+      if (visibleCols[c]) list.push(c);
+    }
+    return list;
+  }
+
+  function moveColumnInOrder(fromPos, toPos) {
+    if (fromPos < 0 || toPos < 0 || fromPos >= colOrder.length || toPos >= colOrder.length) return;
+    if (fromPos === toPos) return;
+    const [moved] = colOrder.splice(fromPos, 1);
+    colOrder.splice(toPos, 0, moved);
+    renderColumnPicker();
+    renderTableHead();
+    renderAll();
+  }
+
+  function moveColumnRelative(dragCol, targetCol, insertAfter) {
+    if (dragCol === targetCol || dragCol < 0 || targetCol < 0) return;
+    const fromPos = colOrder.indexOf(dragCol);
+    if (fromPos === -1) return;
+    colOrder.splice(fromPos, 1);
+    const targetPos = colOrder.indexOf(targetCol);
+    if (targetPos === -1) return;
+    colOrder.splice(insertAfter ? targetPos + 1 : targetPos, 0, dragCol);
+    renderColumnPicker();
+    renderTableHead();
+    renderAll();
+  }
+
+  function getActiveFilterCount() {
+    return Object.keys(colFilters).length + (globalQuery ? 1 : 0);
+  }
+
+  function describeFilter(colIdx, f) {
+    const col = HEADERS[colIdx];
+    const hiddenTag = visibleCols[colIdx] ? "" : " (hidden)";
+    if (f.op === "in") {
+      const arr = Array.from(f.values);
+      const preview = arr.length <= 3 ? arr.join(", ") : arr.slice(0, 2).join(", ") + " +" + (arr.length - 2);
+      return `${col}${hiddenTag} in [${preview}]`;
+    }
+    const labels = {
+      contains: "contains",
+      not_contains: "excludes",
+      eq: "=",
+      neq: "≠",
+      regex: "matches",
+      empty: "is empty",
+      not_empty: "is not empty",
+      gt: ">",
+      gte: "≥",
+      lt: "<",
+      lte: "≤",
+      num_eq: "=",
+      between: "between",
+    };
+    const label = labels[f.op] || f.op;
+    if (f.op === "empty" || f.op === "not_empty") return `${col}${hiddenTag} ${label}`;
+    return `${col}${hiddenTag} ${label} "${f.value}"`;
+  }
+
+  function renderStats() {
+    const total = ROWS.length;
+    const shown = filteredIndices.length;
+    const visCount = getVisibleColIndices().length;
+    const activeCount = getActiveFilterCount();
+    const isFiltered = activeCount > 0 || shown !== total;
+
+    $("statTotalRows").textContent = fmtNum(total);
+    $("statTotalCols").textContent = `${fmtNum(HEADERS.length)} column${HEADERS.length === 1 ? "" : "s"}` +
+      (META.truncated ? " (truncated)" : "");
+
+    $("statFilteredRows").textContent = fmtNum(shown);
+    if (total > 0) {
+      const pct = ((shown / total) * 100).toFixed(shown === total || shown === 0 ? 0 : 1);
+      $("statFilteredPct").textContent = `${pct}%`;
+      $("statFilteredPct").className = isFiltered ? "badge badge-accent" : "badge";
+    } else {
+      $("statFilteredPct").textContent = "0%";
+    }
+    $("statFilteredCard").classList.toggle("highlighted", isFiltered);
+    $("statFilteredSub").textContent = isFiltered
+      ? `${fmtNum(total - shown)} row${total - shown === 1 ? "" : "s"} filtered out`
+      : "All rows shown";
+
+    $("statVisibleCols").textContent = `${visCount} / ${HEADERS.length}`;
+    $("columnsBtnBadge").textContent = `${visCount}/${HEADERS.length}`;
+
+    $("statActiveFilters").textContent = String(activeCount);
+    $("filtersBtnBadge").textContent = String(activeCount);
+    $("filtersBtnBadge").className = activeCount > 0 ? "badge badge-accent" : "badge";
+    $("statFiltersCard").classList.toggle("highlighted", activeCount > 0);
+
+    const hiddenActive = Object.keys(colFilters).filter((k) => !visibleCols[Number(k)]).length;
+    $("statFiltersSub").textContent = activeCount === 0
+      ? "No filters applied"
+      : (hiddenActive > 0 ? `Includes ${hiddenActive} hidden col` : "Click to edit or clear");
+
+    $("exportBtnBadge").textContent = fmtNum(shown);
+    updateExportSummary();
+  }
+
+  function renderChips() {
+    const bar = $("chipsBar");
+    bar.innerHTML = "";
+    const parts = [];
+
+    if (globalQuery) {
+      const scopeTxt = searchScope === "visible" ? "Visible" : "All cols";
+      const modeTxt = useRegex ? "regex" : "search";
+      parts.push({
+        text: `${scopeTxt} ${modeTxt}: "${globalQuery}"`,
+        hidden: false,
+        onRemove: () => {
+          globalQuery = "";
+          $("globalSearch").value = "";
+          $("searchClearBtn").classList.remove("visible");
+          applyFiltersAndSort(true);
+        },
+      });
+    }
+
+    Object.keys(colFilters).forEach((k) => {
+      const c = Number(k);
+      parts.push({
+        text: describeFilter(c, colFilters[c]),
+        hidden: !visibleCols[c],
+        onRemove: () => {
+          delete colFilters[c];
+          renderTableHead();
+          applyFiltersAndSort(true);
+        },
+      });
+    });
+
+    if (parts.length === 0) {
+      bar.classList.remove("visible");
+      $("printFilters").textContent = "";
+      return;
+    }
+
+    bar.classList.add("visible");
+    const label = document.createElement("span");
+    label.className = "chips-label";
+    label.textContent = "Active filters:";
+    bar.appendChild(label);
+
+    parts.forEach((p) => {
+      const chip = document.createElement("span");
+      chip.className = "chip" + (p.hidden ? " hidden-col" : "");
+      const txt = document.createElement("span");
+      txt.className = "chip-text";
+      txt.textContent = p.text;
+      txt.title = p.text;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip-remove";
+      btn.innerHTML = "&times;";
+      btn.title = "Remove filter";
+      btn.setAttribute("aria-label", "Remove filter " + p.text);
+      btn.addEventListener("click", p.onRemove);
+      chip.appendChild(txt);
+      chip.appendChild(btn);
+      bar.appendChild(chip);
+    });
+
+    const clearBtn = document.createElement("button");
+    clearBtn.type = "button";
+    clearBtn.className = "btn btn-ghost btn-sm";
+    clearBtn.textContent = "Clear all";
+    clearBtn.addEventListener("click", clearAllFilters);
+    bar.appendChild(clearBtn);
+
+    $("printFilters").textContent = "Active filters: " + parts.map((p) => p.text).join(" | ");
+  }
+
+  function renderTableHead() {
+    const thead = $("tableHead");
+    thead.innerHTML = "";
+    const vis = getVisibleColIndices();
+    if (vis.length === 0) return;
+
+    // Row 1: Column titles & sort buttons
+    const titleTr = document.createElement("tr");
+    const idxTh = document.createElement("th");
+    idxTh.className = "col-idx";
+    const idxSpan = document.createElement("div");
+    idxSpan.style.padding = "8px 8px";
+    idxSpan.textContent = "#";
+    idxTh.appendChild(idxSpan);
+    titleTr.appendChild(idxTh);
+
+    vis.forEach((c) => {
+      const info = COL_INFO[c];
+      const th = document.createElement("th");
+      if (sortState.col === c && sortState.dir !== 0) th.classList.add("sorted");
+      th.draggable = true;
+
+      th.addEventListener("dragstart", (e) => {
+        draggingColIdx = c;
+        th.classList.add("col-dragging");
+        if (e.dataTransfer) {
+          e.dataTransfer.effectAllowed = "move";
+          e.dataTransfer.setData("text/plain", String(c));
+        }
+      });
+      th.addEventListener("dragend", () => {
+        draggingColIdx = -1;
+        th.classList.remove("col-dragging", "drop-before", "drop-after");
+        thead.querySelectorAll(".drop-before, .drop-after").forEach((el) => {
+          el.classList.remove("drop-before", "drop-after");
+        });
+      });
+      th.addEventListener("dragover", (e) => {
+        if (draggingColIdx < 0 || draggingColIdx === c) return;
+        e.preventDefault();
+        if (e.dataTransfer) e.dataTransfer.dropEffect = "move";
+        const rect = th.getBoundingClientRect();
+        const after = (e.clientX - rect.left) > rect.width / 2;
+        th.classList.toggle("drop-before", !after);
+        th.classList.toggle("drop-after", after);
+      });
+      th.addEventListener("dragleave", () => {
+        th.classList.remove("drop-before", "drop-after");
+      });
+      th.addEventListener("drop", (e) => {
+        if (draggingColIdx < 0 || draggingColIdx === c) return;
+        e.preventDefault();
+        const rect = th.getBoundingClientRect();
+        const after = (e.clientX - rect.left) > rect.width / 2;
+        const src = draggingColIdx;
+        draggingColIdx = -1;
+        th.classList.remove("drop-before", "drop-after");
+        moveColumnRelative(src, c, after);
+      });
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "th-sort-btn" + (info.isNumericLike ? " num" : "");
+      btn.title = `Click to sort • Drag header to reorder (${info.name}, ${TYPE_LABELS[info.type] || "TXT"})`;
+
+      const nameSpan = document.createElement("span");
+      nameSpan.textContent = info.name;
+      const arrow = document.createElement("span");
+      arrow.className = "sort-indicator";
+      if (sortState.col === c && sortState.dir === 1) arrow.textContent = "▲";
+      else if (sortState.col === c && sortState.dir === -1) arrow.textContent = "▼";
+      else arrow.textContent = "⇅";
+
+      btn.appendChild(nameSpan);
+      btn.appendChild(arrow);
+      btn.addEventListener("click", () => {
+        if (sortState.col !== c) {
+          sortState = { col: c, dir: 1 };
+        } else if (sortState.dir === 1) {
+          sortState = { col: c, dir: -1 };
+        } else {
+          sortState = { col: -1, dir: 0 };
+        }
+        renderTableHead();
+        applyFiltersAndSort(false);
+      });
+
+      th.appendChild(btn);
+      titleTr.appendChild(th);
+    });
+    thead.appendChild(titleTr);
+
+    // Row 2: Inline per-column filter controls
+    const filterTr = document.createElement("tr");
+    filterTr.className = "filter-row";
+    const emptyIdxTh = document.createElement("th");
+    emptyIdxTh.className = "col-idx";
+    filterTr.appendChild(emptyIdxTh);
+
+    vis.forEach((c) => {
+      const info = COL_INFO[c];
+      const th = document.createElement("th");
+      const current = colFilters[c];
+
+      // If filter is multi-select or complex operator set from drawer, show quick pill button
+      if (current && (current.op === "in" || current.op === "neq" || current.op === "regex")) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "col-filter-btn";
+        btn.textContent = current.op === "in"
+          ? `${current.values.size} selected`
+          : `${current.op}: ${current.value}`;
+        btn.title = describeFilter(c, current) + " (click to edit)";
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openFiltersPopover(c);
+        });
+        th.appendChild(btn);
+      } else if (info.isEnum && (!current || current.op === "eq")) {
+        const sel = document.createElement("select");
+        sel.className = "col-filter-select" + (current ? " col-filter-active" : "");
+        sel.setAttribute("aria-label", `Filter ${info.name}`);
+
+        const allOpt = document.createElement("option");
+        allOpt.value = "";
+        allOpt.textContent = "All";
+        sel.appendChild(allOpt);
+
+        info.enumValues.forEach(({ val, count }) => {
+          const opt = document.createElement("option");
+          opt.value = val;
+          opt.textContent = `${val} (${count})`;
+          if (current && current.op === "eq" && current.value === val) opt.selected = true;
+          sel.appendChild(opt);
+        });
+
+        sel.addEventListener("change", () => {
+          if (sel.value === "") {
+            delete colFilters[c];
+            sel.classList.remove("col-filter-active");
+          } else {
+            colFilters[c] = { op: "eq", value: sel.value };
+            sel.classList.add("col-filter-active");
+          }
+          applyFiltersAndSort(true);
+        });
+        th.appendChild(sel);
+      } else {
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.className = "col-filter-input" + (current ? " col-filter-active" : "");
+        inp.placeholder = info.isNumericLike ? "Filter / >16" : "Filter…";
+        inp.setAttribute("aria-label", `Filter ${info.name}`);
+        inp.title = "Type text, !exclude, =exact, empty, !empty" +
+          (info.isNumericLike || info.type === "date" ? ", >N, <=N, A..B" : "");
+        if (current) {
+          inp.value = current.raw !== undefined
+            ? current.raw
+            : (current.op === "not_contains" ? "!" + current.value
+              : current.op === "eq" ? "=" + current.value
+              : current.op === "empty" ? "empty"
+              : current.op === "not_empty" ? "!empty"
+              : current.value);
+        }
+        inp.addEventListener("input", () => {
+          clearTimeout(inlineFilterDebounce);
+          inlineFilterDebounce = setTimeout(() => {
+            const parsed = parseInlineFilter(inp.value, info.type);
+            if (!parsed) {
+              delete colFilters[c];
+              inp.classList.remove("col-filter-active");
+            } else {
+              parsed.raw = inp.value;
+              colFilters[c] = parsed;
+              inp.classList.add("col-filter-active");
+            }
+            applyFiltersAndSort(true);
+          }, 120);
+        });
+        th.appendChild(inp);
+      }
+      filterTr.appendChild(th);
+    });
+    thead.appendChild(filterTr);
+  }
+
+  function renderTableBody() {
+    const tbody = $("tableBody");
+    const emptyEl = $("emptyState");
+    const tableEl = $("dataTable");
+    const vis = getVisibleColIndices();
+
+    tbody.innerHTML = "";
+
+    if (vis.length === 0) {
+      tableEl.style.display = "none";
+      emptyEl.style.display = "flex";
+      emptyEl.innerHTML = "";
+      const title = document.createElement("strong");
+      title.textContent = "No columns selected";
+      const desc = document.createElement("span");
+      desc.textContent = "Select one or more columns to display data.";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-primary btn-sm";
+      btn.textContent = "Show All Columns";
+      btn.addEventListener("click", resetAllColumns);
+      emptyEl.appendChild(title);
+      emptyEl.appendChild(desc);
+      emptyEl.appendChild(btn);
+      renderPagination(0, 0, 0, 1);
+      return;
+    }
+
+    const totalFiltered = filteredIndices.length;
+    if (totalFiltered === 0) {
+      tableEl.style.display = "";
+      emptyEl.style.display = "flex";
+      emptyEl.innerHTML = "";
+      const title = document.createElement("strong");
+      title.textContent = ROWS.length === 0 ? "CSV file contains no data rows" : "No rows match your current filters";
+      emptyEl.appendChild(title);
+      if (ROWS.length > 0 && getActiveFilterCount() > 0) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn btn-sm";
+        btn.textContent = "Clear All Filters";
+        btn.addEventListener("click", clearAllFilters);
+        emptyEl.appendChild(btn);
+      }
+      renderPagination(0, 0, 0, 1);
+      return;
+    }
+
+    tableEl.style.display = "";
+    emptyEl.style.display = "none";
+
+    const effSize = pageSize === "all" ? totalFiltered : Number(pageSize);
+    const totalPages = Math.max(1, Math.ceil(totalFiltered / effSize));
+    if (currentPage > totalPages) currentPage = totalPages;
+    if (currentPage < 1) currentPage = 1;
+
+    const start = (currentPage - 1) * effSize;
+    const end = Math.min(totalFiltered, start + effSize);
+
+    const frag = document.createDocumentFragment();
+    for (let i = start; i < end; i++) {
+      const rowIdx = filteredIndices[i];
+      const row = ROWS[rowIdx];
+      const tr = document.createElement("tr");
+
+      const idxTd = document.createElement("td");
+      idxTd.className = "col-idx";
+      idxTd.textContent = String(rowIdx + 1);
+      idxTd.title = "Click to view all columns for row #" + (rowIdx + 1);
+      idxTd.addEventListener("click", () => openRowModal(rowIdx));
+      tr.appendChild(idxTd);
+
+      for (let v = 0; v < vis.length; v++) {
+        const c = vis[v];
+        const info = COL_INFO[c];
+        const val = row[c];
+        const td = document.createElement("td");
+        if (val === "") {
+          td.className = "empty-cell" + (info.isNumericLike ? " num" : "");
+          td.textContent = "—";
+        } else {
+          if (info.isNumericLike) td.className = "num";
+          else if (info.isMono) td.className = "mono";
+          td.textContent = val; // Safe plain-text rendering (XSS-proof)
+          if (val.length > 36) td.title = val;
+        }
+        tr.appendChild(td);
+      }
+      frag.appendChild(tr);
+    }
+    tbody.appendChild(frag);
+    renderPagination(start + 1, end, totalFiltered, totalPages);
+  }
+
+  function renderPagination(from, to, totalFiltered, totalPages) {
+    $("paginationBar").style.display = "flex";
+    const info = $("paginationInfo");
+    if (totalFiltered === 0) {
+      info.textContent = `Showing 0 of ${fmtNum(ROWS.length)} rows`;
+    } else {
+      const suffix = totalFiltered !== ROWS.length ? ` (of ${fmtNum(ROWS.length)} total)` : "";
+      info.textContent = `Showing ${fmtNum(from)}–${fmtNum(to)} of ${fmtNum(totalFiltered)} rows${suffix}`;
+    }
+    $("totalPagesLabel").textContent = fmtNum(totalPages);
+    $("pageJumpInput").value = String(currentPage);
+    $("pageJumpInput").max = String(totalPages);
+    $("firstPageBtn").disabled = currentPage <= 1;
+    $("prevPageBtn").disabled = currentPage <= 1;
+    $("nextPageBtn").disabled = currentPage >= totalPages;
+    $("lastPageBtn").disabled = currentPage >= totalPages;
+  }
+
+  function renderAll() {
+    renderStats();
+    renderChips();
+    renderTableBody();
+  }
+
+  // ===================== Dynamic Column Picker =====================
+  function renderColumnPicker() {
+    const query = $("colSearchInput").value.trim().toLowerCase();
+    const isSearching = query.length > 0;
+    const list = $("colList");
+    list.innerHTML = "";
+
+    let shownCount = 0;
+    colOrder.forEach((idx, orderPos) => {
+      const name = HEADERS[idx];
+      if (isSearching && !name.toLowerCase().includes(query)) return;
+      shownCount++;
+
+      const item = document.createElement("div");
+      item.className = "col-item";
+      item.draggable = !isSearching;
+
+      const handle = document.createElement("span");
+      handle.className = "col-drag-handle" + (isSearching ? " disabled" : "");
+      handle.textContent = "⋮⋮";
+      handle.title = isSearching ? "Clear search to drag-reorder" : "Drag to reorder column";
+      handle.setAttribute("aria-hidden", "true");
+
+      if (!isSearching) {
+        item.addEventListener("dragstart", (e) => {
+          draggingColIdx = idx;
+          item.classList.add("dragging");
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = "move";
+            e.dataTransfer.setData("text/plain", String(idx));
+          }
+        });
+        item.addEventListener("dragend", () => {
+          draggingColIdx = -1;
+          list.querySelectorAll(".dragging, .drag-over-top, .drag-over-bottom").forEach((el) => {
+            el.classList.remove("dragging", "drag-over-top", "drag-over-bottom");
+          });
+        });
+        item.addEventListener("dragover", (e) => {
+          if (draggingColIdx < 0 || draggingColIdx === idx) return;
+          e.preventDefault();
+          if (e.dataTransfer) e.dataTransfer.dropEffect = "move";
+          const rect = item.getBoundingClientRect();
+          const after = (e.clientY - rect.top) > rect.height / 2;
+          item.classList.toggle("drag-over-top", !after);
+          item.classList.toggle("drag-over-bottom", after);
+        });
+        item.addEventListener("dragleave", () => {
+          item.classList.remove("drag-over-top", "drag-over-bottom");
+        });
+        item.addEventListener("drop", (e) => {
+          if (draggingColIdx < 0 || draggingColIdx === idx) return;
+          e.preventDefault();
+          const rect = item.getBoundingClientRect();
+          const after = (e.clientY - rect.top) > rect.height / 2;
+          const src = draggingColIdx;
+          draggingColIdx = -1;
+          item.classList.remove("drag-over-top", "drag-over-bottom");
+          moveColumnRelative(src, idx, after);
+        });
+      }
+
+      const label = document.createElement("label");
+      label.className = "col-item-label";
+
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = visibleCols[idx];
+      cb.addEventListener("change", () => {
+        visibleCols[idx] = cb.checked;
+        $("colFooterHint").textContent = `${getVisibleColIndices().length} / ${HEADERS.length} visible` +
+          (savedViewActive ? " (saved)" : "");
+        renderTableHead();
+        if (searchScope === "visible" && globalQuery) {
+          applyFiltersAndSort(false);
+        } else {
+          renderAll();
+        }
+      });
+
+      const nameSpan = document.createElement("span");
+      nameSpan.className = "col-item-name";
+      nameSpan.textContent = name;
+      nameSpan.title = name;
+
+      label.appendChild(cb);
+      label.appendChild(nameSpan);
+
+      item.appendChild(handle);
+      item.appendChild(label);
+
+      if (colFilters[idx]) {
+        const dot = document.createElement("span");
+        dot.className = "filter-dot";
+        dot.title = "Active filter on this column";
+        item.appendChild(dot);
+      }
+
+      const tag = document.createElement("span");
+      tag.className = "type-pill";
+      tag.textContent = COL_INFO[idx].isEnum ? "LIST" : (TYPE_LABELS[COL_INFO[idx].type] || "TXT");
+      item.appendChild(tag);
+
+      const moveBtns = document.createElement("span");
+      moveBtns.className = "col-move-btns";
+
+      const upBtn = document.createElement("button");
+      upBtn.type = "button";
+      upBtn.className = "col-move-btn";
+      upBtn.textContent = "↑";
+      upBtn.title = "Move column left / up";
+      upBtn.setAttribute("aria-label", `Move ${name} up`);
+      upBtn.disabled = orderPos === 0;
+      upBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        moveColumnInOrder(orderPos, orderPos - 1);
+      });
+
+      const downBtn = document.createElement("button");
+      downBtn.type = "button";
+      downBtn.className = "col-move-btn";
+      downBtn.textContent = "↓";
+      downBtn.title = "Move column right / down";
+      downBtn.setAttribute("aria-label", `Move ${name} down`);
+      downBtn.disabled = orderPos === colOrder.length - 1;
+      downBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        moveColumnInOrder(orderPos, orderPos + 1);
+      });
+
+      moveBtns.appendChild(upBtn);
+      moveBtns.appendChild(downBtn);
+      item.appendChild(moveBtns);
+
+      list.appendChild(item);
+    });
+
+    if (shownCount === 0) {
+      const none = document.createElement("div");
+      none.className = "hint";
+      none.style.padding = "8px";
+      none.textContent = "No columns match your search.";
+      list.appendChild(none);
+    }
+
+    $("colFooterHint").textContent = `${getVisibleColIndices().length} / ${HEADERS.length} visible` +
+      (savedViewActive ? " (saved)" : "");
+  }
+
+  function getViewStorageKey() {
+    const id = `${META.sourceFile || META.title || "report"}::${HEADERS.join("\x1f")}`;
+    let h = 2166136261;
+    for (let i = 0; i < id.length; i++) {
+      h ^= id.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return "csv2html_cols_" + (h >>> 0).toString(16);
+  }
+
+  function loadSavedColumns() {
+    try {
+      const raw = localStorage.getItem(getViewStorageKey());
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+
+      // Backward compatibility with legacy array-of-visible-names format
+      const visibleNames = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.visible) ? parsed.visible : null);
+      if (!visibleNames) return null;
+      const visSet = new Set(visibleNames);
+      const mask = HEADERS.map((h) => visSet.has(h));
+      if (!mask.some(Boolean)) return null;
+
+      let order = HEADERS.map((_, i) => i);
+      if (parsed && Array.isArray(parsed.order)) {
+        const idxByName = new Map(HEADERS.map((h, i) => [h, i]));
+        const seen = new Set();
+        const rebuilt = [];
+        parsed.order.forEach((name) => {
+          const i = idxByName.get(name);
+          if (i !== undefined && !seen.has(i)) {
+            seen.add(i);
+            rebuilt.push(i);
+          }
+        });
+        HEADERS.forEach((_, i) => {
+          if (!seen.has(i)) rebuilt.push(i);
+        });
+        order = rebuilt;
+      }
+      return { mask, order };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function saveCurrentColumns() {
+    const visibleNames = colOrder.filter((i) => visibleCols[i]).map((i) => HEADERS[i]);
+    if (visibleNames.length === 0) {
+      showToast("Select at least one column before saving.");
+      return;
+    }
+    const orderNames = colOrder.map((i) => HEADERS[i]);
+    try {
+      localStorage.setItem(getViewStorageKey(), JSON.stringify({ visible: visibleNames, order: orderNames }));
+      savedViewActive = true;
+      $("colFooterHint").textContent = `${visibleNames.length} / ${HEADERS.length} visible (saved)`;
+      showToast(`Saved ${visibleNames.length} column${visibleNames.length === 1 ? "" : "s"} & order in browser`);
+    } catch (_) {
+      showToast("Browser storage unavailable in this context");
+    }
+  }
+
+  function resetAllColumns() {
+    try { localStorage.removeItem(getViewStorageKey()); } catch (_) {}
+    savedViewActive = false;
+    colOrder = HEADERS.map((_, i) => i);
+    visibleCols = HEADERS.map(() => true);
+    renderColumnPicker();
+    renderTableHead();
+    if (searchScope === "visible" && globalQuery) {
+      applyFiltersAndSort(false);
+    } else {
+      renderAll();
+    }
+  }
+
+  // ===================== Any-Column Filter Builder =====================
+  function populateFilterBuilderColumns(preselectIdx) {
+    const sel = $("fbColumn");
+    const prev = preselectIdx !== undefined ? String(preselectIdx) : sel.value;
+    sel.innerHTML = "";
+    HEADERS.forEach((name, idx) => {
+      const opt = document.createElement("option");
+      opt.value = String(idx);
+      const flags = [];
+      if (!visibleCols[idx]) flags.push("hidden");
+      if (colFilters[idx]) flags.push("filtered");
+      opt.textContent = name + (flags.length ? ` [${flags.join(", ")}]` : "");
+      sel.appendChild(opt);
+    });
+    if (prev !== "" && Number(prev) < HEADERS.length) sel.value = prev;
+    populateFilterBuilderOperators();
+  }
+
+  function populateFilterBuilderOperators() {
+    const colIdx = Number($("fbColumn").value);
+    const info = COL_INFO[colIdx];
+    const opSel = $("fbOperator");
+    const existing = colFilters[colIdx];
+    opSel.innerHTML = "";
+
+    const ops = [];
+    if (info.isEnum) ops.push(["in", "is any of"]);
+    ops.push(["contains", "contains"]);
+    ops.push(["not_contains", "does not contain"]);
+    ops.push(["eq", "equals"]);
+    ops.push(["neq", "does not equal"]);
+    if (["number", "size", "date", "ip"].includes(info.type)) {
+      ops.push(["gt", "> greater than"]);
+      ops.push(["gte", "≥ at least"]);
+      ops.push(["lt", "< less than"]);
+      ops.push(["lte", "≤ at most"]);
+      ops.push(["between", "between (a..b)"]);
+    }
+    ops.push(["regex", "regex match"]);
+    ops.push(["empty", "is empty"]);
+    ops.push(["not_empty", "is not empty"]);
+
+    ops.forEach(([val, label]) => {
+      const opt = document.createElement("option");
+      opt.value = val;
+      opt.textContent = label;
+      opSel.appendChild(opt);
+    });
+
+    if (existing && ops.some(([v]) => v === existing.op)) {
+      opSel.value = existing.op;
+    } else if (info.isEnum) {
+      opSel.value = "in";
+    }
+    renderFilterBuilderValueInput();
+  }
+
+  function renderFilterBuilderValueInput() {
+    const colIdx = Number($("fbColumn").value);
+    const info = COL_INFO[colIdx];
+    const op = $("fbOperator").value;
+    const existing = colFilters[colIdx];
+    const wrap = $("fbValueWrap");
+    wrap.innerHTML = "";
+
+    if (op === "empty" || op === "not_empty") {
+      const note = document.createElement("div");
+      note.className = "hint";
+      note.textContent = op === "empty"
+        ? "Matches rows where this column is blank."
+        : "Matches rows where this column has a value.";
+      wrap.appendChild(note);
+      return;
+    }
+
+    if (op === "in" && info.isEnum) {
+      const controls = document.createElement("div");
+      controls.style.cssText = "display:flex; gap:6px;";
+      const selAll = document.createElement("button");
+      selAll.type = "button"; selAll.className = "btn btn-sm"; selAll.textContent = "All";
+      const selNone = document.createElement("button");
+      selNone.type = "button"; selNone.className = "btn btn-sm"; selNone.textContent = "None";
+      controls.appendChild(selAll);
+      controls.appendChild(selNone);
+      wrap.appendChild(controls);
+
+      const list = document.createElement("div");
+      list.className = "multi-pick-list";
+      const preselected = (existing && existing.op === "in")
+        ? existing.values
+        : (existing && existing.op === "eq" ? new Set([existing.value]) : new Set());
+
+      info.enumValues.forEach(({ val, count }) => {
+        const lbl = document.createElement("label");
+        lbl.className = "multi-pick-item";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.value = val;
+        cb.checked = preselected.has(val);
+        const text = document.createElement("span");
+        text.className = "multi-pick-label";
+        text.textContent = val;
+        const cnt = document.createElement("span");
+        cnt.className = "multi-pick-count";
+        cnt.textContent = fmtNum(count);
+        lbl.appendChild(cb);
+        lbl.appendChild(text);
+        lbl.appendChild(cnt);
+        list.appendChild(lbl);
+      });
+
+      selAll.addEventListener("click", () => list.querySelectorAll("input").forEach((c) => c.checked = true));
+      selNone.addEventListener("click", () => list.querySelectorAll("input").forEach((c) => c.checked = false));
+      wrap.appendChild(list);
+      return;
+    }
+
+    const inp = document.createElement("input");
+    inp.type = "text";
+    inp.id = "fbTextInput";
+    inp.className = "input";
+    inp.style.width = "100%";
+    inp.placeholder = op === "between"
+      ? (info.type === "size" ? "e.g. 8G..64G" : "e.g. 10..50")
+      : (info.type === "size" ? "e.g. 16G, 512M" : "Enter filter value…");
+    if (existing && existing.op === op && existing.value !== undefined) {
+      inp.value = existing.value;
+    }
+    inp.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") applyFilterFromBuilder();
+    });
+    wrap.appendChild(inp);
+    setTimeout(() => inp.focus(), 0);
+  }
+
+  function applyFilterFromBuilder() {
+    const colIdx = Number($("fbColumn").value);
+    const info = COL_INFO[colIdx];
+    const op = $("fbOperator").value;
+
+    if (op === "empty" || op === "not_empty") {
+      colFilters[colIdx] = { op, value: "" };
+    } else if (op === "in" && info.isEnum) {
+      const checked = Array.from($("fbValueWrap").querySelectorAll(".multi-pick-list input:checked"))
+        .map((c) => c.value);
+      if (checked.length === 0) {
+        delete colFilters[colIdx];
+      } else {
+        colFilters[colIdx] = { op: "in", values: new Set(checked) };
+      }
+    } else {
+      const raw = ($("fbTextInput") ? $("fbTextInput").value : "").trim();
+      if (!raw) {
+        delete colFilters[colIdx];
+      } else if (op === "regex") {
+        try {
+          new RegExp(raw, "i");
+          colFilters[colIdx] = { op: "regex", value: raw };
+        } catch (err) {
+          showToast("Invalid regex: " + err.message);
+          return;
+        }
+      } else if (op === "gt" || op === "gte" || op === "lt" || op === "lte") {
+        const num = parseComparableExpr(raw, info.type);
+        if (Number.isNaN(num)) {
+          showToast("Could not parse value for " + (TYPE_LABELS[info.type] || "column"));
+          return;
+        }
+        colFilters[colIdx] = { op, value: raw, num };
+      } else if (op === "between") {
+        const parts = raw.split("..");
+        if (parts.length !== 2) {
+          showToast("Use range format like 10..50 or 8G..64G");
+          return;
+        }
+        const min = parseComparableExpr(parts[0], info.type);
+        const max = parseComparableExpr(parts[1], info.type);
+        if (Number.isNaN(min) || Number.isNaN(max)) {
+          showToast("Could not parse range bounds");
+          return;
+        }
+        colFilters[colIdx] = { op: "between", value: raw, min, max };
+      } else {
+        colFilters[colIdx] = { op, value: raw };
+      }
+    }
+
+    renderTableHead();
+    applyFiltersAndSort(true);
+    closeAllPopovers();
+  }
+
+  function clearAllFilters() {
+    colFilters = {};
+    globalQuery = "";
+    $("globalSearch").value = "";
+    $("searchClearBtn").classList.remove("visible");
+    $("searchError").classList.remove("visible");
+    renderTableHead();
+    applyFiltersAndSort(true);
+  }
+
+  // ===================== CSV Export (Filtered + Selected Columns) =====================
+  function escapeCsvCell(value, guardFormula) {
+    let s = value == null ? "" : String(value);
+    if (guardFormula && s.length > 0) {
+      const first = s[0];
+      const isSignedNum = (first === "-" || first === "+") && /^[+-]\d+(?:\.\d+)?%?$/.test(s.trim());
+      if ((first === "=" || first === "+" || first === "-" || first === "@" || first === "\t" || first === "\r") && !isSignedNum) {
+        s = "'" + s;
+      }
+    }
+    if (/[",\r\n]/.test(s)) {
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    return s;
+  }
+
+  function getDefaultExportFilename() {
+    const base = (META.sourceFile || META.title || "report")
+      .replace(/\.[^.]+$/, "")
+      .replace(/[^a-zA-Z0-9._-]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .toLowerCase() || "report";
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${base}-filtered-${y}-${m}-${day}.csv`;
+  }
+
+  function updateExportSummary() {
+    const includeHidden = $("exportIncludeHidden").checked;
+    const cols = includeHidden ? HEADERS.length : getVisibleColIndices().length;
+    $("exportSummary").textContent =
+      `Will export ${fmtNum(filteredIndices.length)} filtered row${filteredIndices.length === 1 ? "" : "s"} × ` +
+      `${cols} ${includeHidden ? "total" : "selected"} column${cols === 1 ? "" : "s"}.`;
+    $("confirmExportBtn").disabled = cols === 0 || filteredIndices.length === 0;
+  }
+
+  function performCsvExport() {
+    const includeHidden = $("exportIncludeHidden").checked;
+    const guardFormula = $("exportFormulaGuard").checked;
+    const addBom = $("exportBom").checked;
+    const cols = includeHidden
+      ? colOrder.slice()
+      : getVisibleColIndices();
+
+    if (cols.length === 0) {
+      showToast("Select at least one column to export.");
+      return;
+    }
+
+    const lines = [];
+    lines.push(cols.map((c) => escapeCsvCell(HEADERS[c], guardFormula)).join(","));
+    for (let i = 0; i < filteredIndices.length; i++) {
+      const row = ROWS[filteredIndices[i]];
+      lines.push(cols.map((c) => escapeCsvCell(row[c], guardFormula)).join(","));
+    }
+
+    const csvText = (addBom ? "\uFEFF" : "") + lines.join("\r\n") + "\r\n";
+    let filename = $("exportFilename").value.trim() || getDefaultExportFilename();
+    if (!filename.toLowerCase().endsWith(".csv")) filename += ".csv";
+
+    const blob = new Blob([csvText], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+    closeAllPopovers();
+    showToast(`Exported ${fmtNum(filteredIndices.length)} rows × ${cols.length} columns to ${filename}`);
+  }
+
+  // ===================== Row Details Modal =====================
+  function openRowModal(rowIdx) {
+    activeModalRowIdx = rowIdx;
+    const row = ROWS[rowIdx];
+    $("rowModalTitle").textContent = `Row #${rowIdx + 1} — All ${HEADERS.length} Columns`;
+    const body = $("rowModalBody");
+    body.innerHTML = "";
+    const grid = document.createElement("div");
+    grid.className = "detail-grid";
+
+    colOrder.forEach((c) => {
+      const h = HEADERS[c];
+      const k = document.createElement("div");
+      k.className = "detail-key";
+      k.textContent = h;
+      if (!visibleCols[c]) {
+        const tag = document.createElement("span");
+        tag.className = "detail-hidden-tag";
+        tag.textContent = "(hidden)";
+        k.appendChild(tag);
+      }
+      const v = document.createElement("div");
+      v.className = "detail-val";
+      v.textContent = row[c] === "" ? "—" : row[c];
+      grid.appendChild(k);
+      grid.appendChild(v);
+    });
+
+    body.appendChild(grid);
+    $("rowModal").classList.add("open");
+  }
+
+  function closeRowModal() {
+    $("rowModal").classList.remove("open");
+    activeModalRowIdx = -1;
+  }
+
+  // ===================== Popover Orchestration =====================
+  const POPOVERS = [
+    { btn: "columnsBtn", panel: "columnsPopover", onOpen: () => { renderColumnPicker(); setTimeout(() => $("colSearchInput").focus(), 0); } },
+    { btn: "filtersBtn", panel: "filtersPopover", onOpen: (arg) => populateFilterBuilderColumns(arg) },
+    { btn: "exportBtn", panel: "exportPopover", onOpen: () => { if (!$("exportFilename").value) $("exportFilename").value = getDefaultExportFilename(); updateExportSummary(); } },
+  ];
+
+  function closeAllPopovers() {
+    POPOVERS.forEach(({ btn, panel }) => {
+      $(panel).classList.remove("open");
+      $(btn).setAttribute("aria-expanded", "false");
+    });
+  }
+
+  function togglePopover(panelId, arg) {
+    const target = POPOVERS.find((p) => p.panel === panelId);
+    const isOpen = $(panelId).classList.contains("open");
+    closeAllPopovers();
+    if (!isOpen && target) {
+      $(panelId).classList.add("open");
+      $(target.btn).setAttribute("aria-expanded", "true");
+      if (target.onOpen) target.onOpen(arg);
+    }
+  }
+
+  function openFiltersPopover(colIdx) {
+    closeAllPopovers();
+    $("filtersPopover").classList.add("open");
+    $("filtersBtn").setAttribute("aria-expanded", "true");
+    populateFilterBuilderColumns(colIdx);
+  }
+
+  // ===================== Wire Events =====================
+  function bindEvents() {
+    $("printBtn").addEventListener("click", () => window.print());
+
+    $("globalSearch").addEventListener("input", () => {
+      const val = $("globalSearch").value;
+      $("searchClearBtn").classList.toggle("visible", val.length > 0);
+      clearTimeout(searchDebounce);
+      searchDebounce = setTimeout(() => {
+        globalQuery = val;
+        applyFiltersAndSort(true);
+      }, 120);
+    });
+
+    $("searchClearBtn").addEventListener("click", () => {
+      $("globalSearch").value = "";
+      $("searchClearBtn").classList.remove("visible");
+      globalQuery = "";
+      applyFiltersAndSort(true);
+      $("globalSearch").focus();
+    });
+
+    $("searchScope").addEventListener("change", () => {
+      searchScope = $("searchScope").value;
+      if (globalQuery) applyFiltersAndSort(true);
+    });
+
+    $("regexToggle").addEventListener("click", () => {
+      useRegex = !useRegex;
+      $("regexToggle").classList.toggle("active", useRegex);
+      if (globalQuery) applyFiltersAndSort(true);
+    });
+
+    // Popovers
+    $("columnsBtn").addEventListener("click", (e) => { e.stopPropagation(); togglePopover("columnsPopover"); });
+    $("statColsCard").addEventListener("click", (e) => { e.stopPropagation(); togglePopover("columnsPopover"); });
+    $("closeColumnsBtn").addEventListener("click", closeAllPopovers);
+    $("doneColumnsBtn").addEventListener("click", closeAllPopovers);
+
+    $("filtersBtn").addEventListener("click", (e) => { e.stopPropagation(); togglePopover("filtersPopover"); });
+    $("statFiltersCard").addEventListener("click", (e) => { e.stopPropagation(); togglePopover("filtersPopover"); });
+    $("closeFiltersBtn").addEventListener("click", closeAllPopovers);
+
+    $("exportBtn").addEventListener("click", (e) => { e.stopPropagation(); togglePopover("exportPopover"); });
+    $("closeExportBtn").addEventListener("click", closeAllPopovers);
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".popover-anchor")) closeAllPopovers();
+    });
+
+    // Column Picker controls
+    $("colSearchInput").addEventListener("input", renderColumnPicker);
+    $("selectAllColsBtn").addEventListener("click", () => {
+      visibleCols = HEADERS.map(() => true);
+      renderColumnPicker();
+      renderTableHead();
+      if (searchScope === "visible" && globalQuery) applyFiltersAndSort(false);
+      else renderAll();
+    });
+    $("hideAllColsBtn").addEventListener("click", () => {
+      visibleCols = HEADERS.map(() => false);
+      renderColumnPicker();
+      renderTableHead();
+      if (searchScope === "visible" && globalQuery) applyFiltersAndSort(false);
+      else renderAll();
+    });
+    $("invertColsBtn").addEventListener("click", () => {
+      visibleCols = visibleCols.map((v) => !v);
+      renderColumnPicker();
+      renderTableHead();
+      if (searchScope === "visible" && globalQuery) applyFiltersAndSort(false);
+      else renderAll();
+    });
+    $("saveColsBtn").addEventListener("click", saveCurrentColumns);
+    $("resetColsBtn").addEventListener("click", resetAllColumns);
+
+    // Filter Builder controls
+    $("fbColumn").addEventListener("change", populateFilterBuilderOperators);
+    $("fbOperator").addEventListener("change", renderFilterBuilderValueInput);
+    $("fbApplyBtn").addEventListener("click", applyFilterFromBuilder);
+    $("fbRemoveColBtn").addEventListener("click", () => {
+      const colIdx = Number($("fbColumn").value);
+      delete colFilters[colIdx];
+      renderTableHead();
+      applyFiltersAndSort(true);
+      populateFilterBuilderColumns(colIdx);
+    });
+    $("fbClearAllBtn").addEventListener("click", () => {
+      clearAllFilters();
+      closeAllPopovers();
+    });
+
+    // Export controls
+    $("exportIncludeHidden").addEventListener("change", updateExportSummary);
+    $("confirmExportBtn").addEventListener("click", performCsvExport);
+
+    // Pagination controls
+    $("pageSizeSelect").addEventListener("change", () => {
+      pageSize = $("pageSizeSelect").value === "all" ? "all" : Number($("pageSizeSelect").value);
+      currentPage = 1;
+      renderTableBody();
+    });
+    $("firstPageBtn").addEventListener("click", () => { currentPage = 1; renderTableBody(); $("tableScroll").scrollTop = 0; });
+    $("prevPageBtn").addEventListener("click", () => { currentPage--; renderTableBody(); $("tableScroll").scrollTop = 0; });
+    $("nextPageBtn").addEventListener("click", () => { currentPage++; renderTableBody(); $("tableScroll").scrollTop = 0; });
+    $("lastPageBtn").addEventListener("click", () => {
+      const eff = pageSize === "all" ? filteredIndices.length : Number(pageSize);
+      currentPage = Math.max(1, Math.ceil(filteredIndices.length / eff));
+      renderTableBody();
+      $("tableScroll").scrollTop = 0;
+    });
+    $("pageJumpInput").addEventListener("change", () => {
+      const val = parseInt($("pageJumpInput").value, 10);
+      if (!Number.isNaN(val)) {
+        currentPage = val;
+        renderTableBody();
+        $("tableScroll").scrollTop = 0;
+      }
+    });
+
+    // Modal
+    $("closeRowModalBtn").addEventListener("click", closeRowModal);
+    $("doneRowModalBtn").addEventListener("click", closeRowModal);
+    $("rowModal").addEventListener("click", (e) => {
+      if (e.target === $("rowModal")) closeRowModal();
+    });
+    $("copyRowJsonBtn").addEventListener("click", () => {
+      if (activeModalRowIdx < 0) return;
+      const obj = {};
+      HEADERS.forEach((h, c) => { obj[h] = ROWS[activeModalRowIdx][c]; });
+      const txt = JSON.stringify(obj, null, 2);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast("Row copied as JSON"), () => showToast("Copy failed"));
+      } else {
+        showToast("Clipboard unavailable in this browser context");
+      }
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeAllPopovers();
+        closeRowModal();
+      } else if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
+        e.preventDefault();
+        $("globalSearch").focus();
+      }
+    });
+  }
+
+  // ===================== Init =====================
+  async function init() {
+    try {
+      const payload = await loadPayload();
+      META = payload.meta || {};
+      HEADERS = payload.headers || [];
+      ROWS = payload.rows || [];
+
+      $("reportTitle").textContent = META.title || "CSV Report";
+
+      const saved = loadSavedColumns();
+      if (saved) {
+        visibleCols = saved.mask;
+        colOrder = saved.order;
+        savedViewActive = true;
+      } else {
+        visibleCols = HEADERS.map(() => true);
+        colOrder = HEADERS.map((_, i) => i);
+        savedViewActive = false;
+      }
+
+      pageSize = META.pageSize ? String(META.pageSize) : "50";
+      if (!["25", "50", "100", "250", "500", "all"].includes(pageSize)) pageSize = "50";
+      $("pageSizeSelect").value = pageSize;
+
+      $("footerMeta").textContent =
+        `Generated ${META.generatedAt || ""} • Source: ${META.sourceFile || "CSV"} • csv2html.py v${META.version || "1.0"}`;
+
+      analyzeColumns();
+      bindEvents();
+
+      $("loadingBanner").style.display = "none";
+      $("tableScroll").style.display = "";
+      renderTableHead();
+      applyFiltersAndSort(true);
+    } catch (err) {
+      const banner = $("loadingBanner");
+      banner.className = "banner error";
+      banner.textContent = "Failed to load report data: " + err.message;
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

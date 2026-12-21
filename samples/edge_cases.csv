@@ -1,0 +1,6 @@
+hostname,ip,status,delta,notes,status
+web-01.prod,10.0.2.10,active,-5,"Normal host, with ""quotes""",ok
+web-02.prod,10.0.10.1,alert,+12.5%,<script>alert('xss')</script></script>__HTML_TITLE__,warn
+app-03.dev,10.0.1.9,active,0,=CMD|' /C calc'!A0,ok
+db-04.prod,192.168.1.5,,-1.25,"Line 1
+Line 2 with @SUM(1+1)",critical
